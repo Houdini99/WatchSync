@@ -199,7 +199,7 @@ services:
     # version. They used to float independently (:latest here, --upgrade
     # there), which breaks PO tokens silently and therefore auto-translated
     # subtitles.
-    image: brainicism/bgutil-ytdlp-pot-provider:1.2.2
+    image: brainicism/bgutil-ytdlp-pot-provider:2.0.2
     container_name: watchsync-bgutil
     restart: unless-stopped
     <<: *security

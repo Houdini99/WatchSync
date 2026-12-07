@@ -17,7 +17,7 @@ FROM python:3.12-slim
 #
 # To update:  docker build --build-arg YTDLP_VERSION=<new> ./resolver
 ARG YTDLP_VERSION=2026.12.6
-ARG POT_PLUGIN_VERSION=1.2.2
+ARG POT_PLUGIN_VERSION=2.0.2
 
 # No ffmpeg is needed: we only extract stream URLs, never download or merge.
 # That also keeps yt-dlp's post-processor exec surface out of the image.
