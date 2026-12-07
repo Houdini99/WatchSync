@@ -16,11 +16,15 @@ FROM python:3.12-slim
 # to float independently, which breaks PO tokens silently.
 #
 # To update:  docker build --build-arg YTDLP_VERSION=<new> ./resolver
-ARG YTDLP_VERSION=2025.9.5
+ARG YTDLP_VERSION=2026.12.6
 ARG POT_PLUGIN_VERSION=1.2.2
 
 # No ffmpeg is needed: we only extract stream URLs, never download or merge.
 # That also keeps yt-dlp's post-processor exec surface out of the image.
+# Debian security fixes the base image has not been rebuilt with yet; build
+# with `docker build --pull --no-cache` so this layer is not reused.
+RUN apt-get update && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir \
       "yt-dlp==${YTDLP_VERSION}" \
       "bgutil-ytdlp-pot-provider==${POT_PLUGIN_VERSION}"

@@ -23,7 +23,10 @@ FROM debian:bookworm-slim
 # ca-certificates: TLS for the YouTube oEmbed lookup + fetching source streams.
 # curl: container healthcheck.
 # ffmpeg: the on-the-fly HLS mux/transcode engine spawned per room (see src/stream.rs).
+# The upgrade takes Debian security fixes the base image has not been rebuilt
+# with yet; build with `docker build --pull --no-cache` so this layer is not reused.
 RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends ca-certificates curl ffmpeg \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 app \
